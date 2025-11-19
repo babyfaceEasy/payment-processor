@@ -14,6 +14,11 @@ class PaymentManager
 
         switch ($default) {
             case 'transvoucher':
+                $this->gateway = app(TransvoucherService::class);
+                break;
+            case 'flashpay':
+                $this->gateway = app(FlashPayService::class);
+                break;
             default:
                 $this->gateway = app(TransvoucherService::class);
                 break;
